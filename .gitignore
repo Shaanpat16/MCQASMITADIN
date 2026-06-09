@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+
+.next/
+out/
+build/
+node_modules/
+tsconfig.tsbuildinfo
+
+local.db
+local.db-*
+*.sqlite
+*.sqlite3
+.DS_Store

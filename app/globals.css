@@ -1,0 +1,342 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-serif), "Iowan Old Style", Georgia, serif;
+    --font-sans: var(--font-caveat), "Segoe Print", "Comic Sans MS", cursive;
+    --font-ui-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-ink: var(--ink);
+    --color-stone-surface: var(--stone-surface);
+    --color-stone-foreground: var(--stone-foreground);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.font-ui-sans {
+    font-family: var(--font-ui-sans);
+}
+
+:root {
+    --canvas: oklch(0.87 0.045 78);
+    --background: oklch(0.84 0.046 78);
+    --foreground: oklch(0.3 0.03 62);
+    --card: oklch(0.92 0.034 84);
+    --card-foreground: oklch(0.31 0.03 62);
+    --popover: oklch(0.93 0.03 84);
+    --popover-foreground: oklch(0.31 0.03 62);
+    --primary: oklch(0.68 0.135 62);
+    --primary-foreground: oklch(0.96 0.02 84);
+    --secondary: oklch(0.9 0.038 86);
+    --secondary-foreground: oklch(0.31 0.03 62);
+    --muted: oklch(0.87 0.04 82);
+    --muted-foreground: oklch(0.47 0.035 64);
+    --accent: oklch(0.86 0.062 76);
+    --accent-foreground: oklch(0.3 0.03 62);
+    --destructive: oklch(0.55 0.17 32);
+    --border: oklch(0.32 0.026 60);
+    --input: oklch(0.32 0.026 60);
+    --ring: oklch(0.68 0.135 62);
+    --ink: oklch(0.26 0.022 58);
+    --stone-surface: oklch(0.32 0.008 70);
+    --stone-foreground: oklch(0.94 0.02 86);
+    --chart-1: oklch(0.68 0.135 62);
+    --chart-2: oklch(0.62 0.1 145);
+    --chart-3: oklch(0.55 0.12 250);
+    --chart-4: oklch(0.6 0.14 320);
+    --chart-5: oklch(0.66 0.15 25);
+    --radius: 1rem;
+    --sidebar: oklch(0.9 0.038 84);
+    --sidebar-foreground: oklch(0.31 0.03 62);
+    --sidebar-primary: oklch(0.68 0.135 62);
+    --sidebar-primary-foreground: oklch(0.26 0.03 58);
+    --sidebar-accent: oklch(0.86 0.062 76);
+    --sidebar-accent-foreground: oklch(0.3 0.03 62);
+    --sidebar-border: oklch(0.32 0.026 60);
+    --sidebar-ring: oklch(0.68 0.135 62);
+
+    --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --stone-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+    --saffron: oklch(0.72 0.16 62);
+    --saffron-muted: oklch(0.72 0.16 62 / 0.15);
+    --saffron-glow: oklch(0.72 0.16 62 / 0.08);
+}
+
+.dark {
+    --canvas: oklch(0.87 0.045 78);
+    --background: oklch(0.27 0.018 64);
+    --foreground: oklch(0.9 0.026 84);
+    --card: oklch(0.33 0.012 68);
+    --card-foreground: oklch(0.9 0.026 84);
+    --popover: oklch(0.33 0.012 68);
+    --popover-foreground: oklch(0.9 0.026 84);
+    --primary: oklch(0.7 0.14 62);
+    --primary-foreground: oklch(0.24 0.03 58);
+    --secondary: oklch(0.38 0.014 68);
+    --secondary-foreground: oklch(0.9 0.026 84);
+    --muted: oklch(0.36 0.012 66);
+    --muted-foreground: oklch(0.74 0.03 80);
+    --accent: oklch(0.42 0.04 68);
+    --accent-foreground: oklch(0.92 0.026 84);
+    --destructive: oklch(0.62 0.17 30);
+    --border: oklch(0.16 0.012 60);
+    --input: oklch(0.16 0.012 60);
+    --ring: oklch(0.7 0.14 62);
+    --ink: oklch(0.14 0.01 58);
+    --stone-surface: oklch(0.3 0.008 70);
+    --stone-foreground: oklch(0.94 0.02 86);
+    --sidebar: oklch(0.33 0.012 68);
+    --sidebar-foreground: oklch(0.9 0.026 84);
+    --sidebar-primary: oklch(0.7 0.14 62);
+    --sidebar-primary-foreground: oklch(0.24 0.03 58);
+    --sidebar-accent: oklch(0.42 0.04 68);
+    --sidebar-accent-foreground: oklch(0.92 0.026 84);
+    --sidebar-border: oklch(0.16 0.012 60);
+    --sidebar-ring: oklch(0.7 0.14 62);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100svh;
+    background-color: var(--canvas);
+    background-image: var(--paper-noise);
+    background-size: 160px 160px;
+    background-blend-mode: soft-light;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* ── Paper backdrop for loader overlay ── */
+  .question-loader-backdrop {
+    background-color: var(--canvas);
+    background-image: var(--paper-noise);
+    background-size: 160px 160px;
+    background-blend-mode: soft-light;
+  }
+
+  /* ── Hand-drawn sketch borders ──
+     Border lives on ::after so the wobble filter never distorts text/bg. */
+  .sketch {
+    position: relative;
+  }
+  .sketch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ink);
+    border-radius: inherit;
+    filter: url(#sketch);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .sketch-strong::after {
+    border-width: 3px;
+    filter: url(#sketch-strong);
+  }
+  .sketch-thin::after {
+    border-width: 1.5px;
+  }
+  .sketch-rule {
+    position: relative;
+  }
+  .sketch-rule::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 0;
+    border-top: 2px solid currentColor;
+    filter: url(#sketch);
+    pointer-events: none;
+  }
+
+  /* ── Charcoal marble card surface ── */
+  .marble {
+    position: relative;
+    isolation: isolate;
+    color: var(--stone-foreground);
+    background-color: var(--stone-surface) !important;
+    background-image:
+      linear-gradient(
+        135deg,
+        oklch(0.28 0.008 70) 0%,
+        oklch(0.36 0.01 75) 38%,
+        oklch(0.27 0.008 65) 72%,
+        oklch(0.34 0.012 78) 100%
+      ),
+      radial-gradient(
+        120% 90% at 18% 12%,
+        oklch(0.46 0.02 80 / 0.45),
+        transparent 45%
+      ),
+      radial-gradient(
+        90% 120% at 88% 78%,
+        oklch(0.22 0.01 60 / 0.5),
+        transparent 50%
+      );
+  }
+  .marble::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: var(--stone-noise);
+    background-size: 220px 220px;
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* ── Saffron divider ── */
+  .saffron-rule {
+    height: 1px;
+    background: var(--saffron-muted);
+  }
+
+  /* ── Option letter badge ── */
+  .option-badge {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: var(--saffron-muted);
+    color: var(--saffron);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s;
+  }
+  .option-badge.selected {
+    background: var(--saffron);
+    color: var(--stone-surface);
+  }
+
+  /* ── Kiosk scaling utilities ── */
+  .kiosk-option-badge {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.2rem;
+    border-radius: 0.875rem;
+  }
+
+  /* ── Staggered slide-in animation ── */
+  @keyframes optionSlideIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .option-animate {
+    opacity: 0;
+    animation: optionSlideIn 0.35s ease-out forwards;
+  }
+
+  /* ── Crossfade state transition ── */
+  .state-fade {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .state-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Thank-you particles ── */
+  @keyframes particleBurst {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--tx), var(--ty)) scale(0.3);
+    }
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--saffron);
+    opacity: 0;
+    animation: particleBurst 0.7s var(--delay, 0s) ease-out forwards;
+  }
+  .particle:nth-child(odd) {
+    background: var(--stone-foreground);
+  }
+  .particle:nth-child(3n) {
+    background: oklch(0.6 0.12 62);
+    border-radius: 2px;
+  }
+
+  /* ── Thank-you checkmark pop ── */
+  @keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .thanks-pop {
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* ── Admin panel uses system font ── */
+  .admin-shell {
+    font-family: var(--font-ui-sans);
+  }
+  .admin-shell h1,
+  .admin-shell h2,
+  .admin-shell h3,
+  .admin-shell h4 {
+    font-family: var(--font-ui-sans);
+  }
+}
